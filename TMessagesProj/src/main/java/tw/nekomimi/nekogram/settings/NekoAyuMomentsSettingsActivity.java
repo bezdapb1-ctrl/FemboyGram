@@ -62,6 +62,7 @@ public class NekoAyuMomentsSettingsActivity extends BaseNekoXSettingsActivity {
     private final CellGroup cellGroup = new CellGroup(this);
 
     private final AbstractConfigCell headerAyuMoments = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.AyuMoments)));
+    private final AbstractConfigCell femboyRow = cellGroup.appendCell(new ConfigCellTextCheckIcon(null, "FemboyGram", "FemboyGram", R.drawable.msg_settings, true, () -> presentFragment(new com.femboygram.FemboySettingsActivity())));
     private final AbstractConfigCell ghostModeRow = cellGroup.appendCell(new ConfigCellTextCheckIcon(null, "GhostMode", null, R.drawable.ayu_ghost, true, () -> presentFragment(new GhostModeActivity())));
     private final AbstractConfigCell regexFiltersEnabledRow = cellGroup.appendCell(new ConfigCellTextCheckIcon(null, "RegexFilters", null, R.drawable.menu_tag_filter, true, () -> presentFragment(new RegexFiltersSettingActivity())));
     private final AbstractConfigCell spySettingsRow = cellGroup.appendCell(new ConfigCellTextCheckIcon(null, "AyuSpySettings", null, R.drawable.msg_bot, true, () -> presentFragment(new NekoAyuSpySettingsActivity())));

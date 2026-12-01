@@ -22,6 +22,10 @@ import java.util.List;
 @Dao
 public interface DeletedMessageDao {
     @Transaction
+    @Query("SELECT * FROM deletedmessage WHERE userId = :userId AND (:dialogId = 0 OR dialogId = :dialogId) AND (:fromId = 0 OR fromId = :fromId) AND date BETWEEN :after AND :before AND (:query = '' OR text LIKE '%' || :query || '%' ESCAPE '\\') ORDER BY date DESC LIMIT :limit")
+    List<DeletedMessageFull> searchAll(long userId, long dialogId, long fromId, int after, int before, String query, int limit);
+
+    @Transaction
     @Query("SELECT * FROM deletedmessage WHERE userId = :userId AND dialogId = :dialogId AND messageId = :messageId")
     DeletedMessageFull getMessage(long userId, long dialogId, int messageId);
 

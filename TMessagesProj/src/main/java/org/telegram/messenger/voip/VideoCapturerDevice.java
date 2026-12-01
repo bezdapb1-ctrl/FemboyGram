@@ -77,7 +77,7 @@ public class VideoCapturerDevice {
             VideoCapturerDevice device = instance[1];
             instance[1].handler.post(() -> {
                 if (device.videoCapturer != null) {
-                    device.videoCapturer.changeCaptureFormat(size.x, size.y, CAPTURE_FPS);
+                    device.videoCapturer.changeCaptureFormat(size.x, size.y, com.femboygram.ScreencastQuality.fps(CAPTURE_FPS));
                 }
             });
         }
@@ -87,6 +87,10 @@ public class VideoCapturerDevice {
         return getScreenCaptureSize(/* 4 */ 16);
     }
     private static Point getScreenCaptureSize(int roundBy) {
+        Point custom = com.femboygram.ScreencastQuality.size(roundBy);
+        if (custom != null) {
+            return custom;
+        }
         WindowManager wm = (WindowManager) ApplicationLoader.applicationContext.getSystemService(Context.WINDOW_SERVICE);
         Display display = wm.getDefaultDisplay();
         Point size = new Point();
@@ -168,7 +172,7 @@ public class VideoCapturerDevice {
                         nativeCapturerObserver = nativeGetJavaVideoCapturerObserver(nativePtr);
                         videoCapturer.initialize(videoCapturerSurfaceTextureHelper, ApplicationLoader.applicationContext, nativeCapturerObserver);
                         FileLog.d("VideoCapturerDevice init(" + ptr + "): videoCapturer.startCapture SCREEN");
-                        videoCapturer.startCapture(size.x, size.y, CAPTURE_FPS);
+                        videoCapturer.startCapture(size.x, size.y, com.femboygram.ScreencastQuality.fps(CAPTURE_FPS));
                         WebRtcAudioRecord audioRecord = WebRtcAudioRecord.Instance;
                         if (audioRecord != null) {
                             audioRecord.initDeviceAudioRecord(((ScreenCapturerAndroid) videoCapturer).getMediaProjection());

@@ -9949,6 +9949,7 @@ public class ChatActivity extends BaseFragment implements
         onBottomItemsVisibilityChanged();
         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
         Timer.finish(t);
+        com.femboygram.ChatLock.closeIfLocked(this);
 
         if (restoreVoiceRecording) {
             restoreVoiceRecording = false;
@@ -10085,10 +10086,7 @@ public class ChatActivity extends BaseFragment implements
         boolean showRegexFilters = NaConfig.INSTANCE.getRegexFiltersEnabled().Bool();
         boolean showViewDeleted = showSaveDeleted && NaConfig.INSTANCE.getChatMenuItemViewDeleted().Bool();
         boolean showClearDeleted = showSaveDeleted && NaConfig.INSTANCE.getChatMenuItemClearDeleted().Bool();
-        if (!showGhostMode && !showSaveDeleted && !showRegexFilters && !showViewDeleted && !showClearDeleted) {
-            return;
-        }
-
+        // The submenu always has the chat lock item.
         Runnable dismissMenu = () -> {
             if (headerItem != null && headerItem.isSubMenuShowing()) {
                 headerItem.toggleSubMenu();

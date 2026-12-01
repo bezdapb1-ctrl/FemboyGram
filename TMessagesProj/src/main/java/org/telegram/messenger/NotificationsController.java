@@ -2185,7 +2185,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     public String getShortStringForMessage(MessageObject messageObject, String[] userName, boolean[] preview) {
-        if (shouldHideNotificationContentForPasscode()) {
+        if (shouldHideNotificationContentForPasscode() || com.femboygram.ChatLock.isLocked(currentAccount, messageObject.getDialogId())) {
             return LocaleController.getString(R.string.NotificationHiddenMessage);
         }
         long dialogId = messageObject.messageOwner.dialog_id;

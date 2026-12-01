@@ -205,6 +205,15 @@ public class AyuGramMenuPopupWrapper {
         scrollView.addView(mainOptionsContainer);
         mainPage.addView(scrollView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
+        if (org.telegram.messenger.DialogObject.isUserDialog(chatId) || org.telegram.messenger.DialogObject.isChatDialog(chatId)) {
+            boolean chatLocked = com.femboygram.ChatLock.isLocked(fragment.getCurrentAccount(), chatId);
+            ActionBarMenuSubItem lockItem = addItem(mainOptionsContainer, R.drawable.msg_permissions, chatLocked ? "Снять замок" : "Замок чата", false);
+            lockItem.setOnClickListener(v -> {
+                if (dismissMenu != null) dismissMenu.run();
+                AndroidUtilities.runOnUIThread(() -> com.femboygram.ChatLock.toggle(fragment, chatId), 50);
+            });
+        }
+
         if (showGhostMode) {
             ActionBarMenuSubItem item = addItem(mainOptionsContainer, R.drawable.ayu_ghost, LocaleController.getString(R.string.GhostMode), false);
             View.OnClickListener open = v -> openDetail(buildGhostOptions());

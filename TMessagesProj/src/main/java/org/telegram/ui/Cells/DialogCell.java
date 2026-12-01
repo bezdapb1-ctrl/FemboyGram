@@ -2357,6 +2357,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         if (topicIconInName == null) {
             nameString = MessageHelper.zalgoFilter(nameString);
         }
+        if (com.femboygram.ChatLock.isLocked(currentAccount, currentDialogId)) {
+            messageString = "\uD83D\uDD12 Чат закрыт PIN-кодом";
+            messageNameString = null;
+            thumbsCount = 0;
+        }
         int timeWidth;
         if (drawTime) {
             final TextPaint tp = getTimeTextPaint();
