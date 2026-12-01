@@ -49,8 +49,7 @@ n = 'org/telegram/messenger/NotificationsController.java'
 a = ('    public String getShortStringForMessage(MessageObject messageObject, String[] userName, boolean[] preview) {\n'
      '        if (shouldHideNotificationContentForPasscode()) {')
 put(n, a, a.replace('ForPasscode()) {', 'ForPasscode() || com.femboygram.ChatLock.isLocked(currentAccount, messageObject.getDialogId())) {'))
-a = ('    private String getStringForMessage(MessageObject messageObject, boolean shortMessage, boolean[] text, boolean[] preview) {
-'
+a = ('    private String getStringForMessage(MessageObject messageObject, boolean shortMessage, boolean[] text, boolean[] preview) {\n'
      '        if (shouldHideNotificationContentForPasscode()) {')
 put(n, a, a.replace('ForPasscode()) {', 'ForPasscode() || com.femboygram.ChatLock.isLocked(currentAccount, messageObject.getDialogId())) {'))
 

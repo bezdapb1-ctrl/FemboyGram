@@ -2893,7 +2893,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     private String getStringForMessage(MessageObject messageObject, boolean shortMessage, boolean[] text, boolean[] preview) {
-        if (shouldHideNotificationContentForPasscode()) {
+        if (shouldHideNotificationContentForPasscode() || com.femboygram.ChatLock.isLocked(currentAccount, messageObject.getDialogId())) {
             return LocaleController.getString(R.string.YouHaveNewMessage);
         }
         if (messageObject.isStoryPush || messageObject.isStoryMentionPush) {
