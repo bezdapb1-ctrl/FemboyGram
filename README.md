@@ -1,3 +1,11 @@
+# FemboyGram
+
+Unofficial Telegram client for Android, based on [Nagram XF](https://github.com/Keeperorowner/NagramXF) and licensed under the GPL like its sources. Not affiliated with Telegram.
+
+The original README follows.
+
+---
+
 # Nagram XF
 
 A fork of [Nagram X](https://github.com/risin42/NagramX) with additional features.

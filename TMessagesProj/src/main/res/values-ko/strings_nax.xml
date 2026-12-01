@@ -3,7 +3,7 @@
     <string name="XChannel">Nagram X 채널</string>
     <string name="NagramXForkChannel">Nagram XF 채널</string>
     <string name="JoinOfficialChannelTitle">공식 채널 참여</string>
-    <string name="JoinOfficialChannelMessage">Nagram X에 오신 것을 환영합니다! 최신 업데이트와 소식을 받아보려면 공식 채널 @NagramXF에 참여하시겠습니까?</string>
+    <string name="JoinOfficialChannelMessage">FemboyGram에 오신 것을 환영합니다! 최신 업데이트와 소식을 받아보려면 공식 채널 @FemboyGram에 참여하시겠습니까?</string>
     <string name="EnableSaveDeletedMessages">삭제된 메시지 저장</string>
     <string name="OnceVideoMessageNote">이 동영상 메시지는 조회 후 유지됩니다.</string>
     <string name="OncePhotoMessageNote">이 사진 메시지는 조회 후 유지됩니다.</string>
@@ -372,8 +372,8 @@
     <string name="BackAnimationSpring">스프링</string>
     <string name="BackAnimationPredictive">예측형</string>
     <string name="AddToFilter">필터에 추가</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Nagram X가 시작된 이후 UnifiedPush로 알림을 받은 적이 없습니다.</string>
-    <string name="UnifiedPushLastReceivedNotification">마지막으로 UnifiedPush 알림을 받은 것은 %1$d초 전입니다.\n\nNagram X가 시작된 이후 %2$d개의 알림을 받았습니다.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">FemboyGram가 시작된 이후 UnifiedPush로 알림을 받은 적이 없습니다.</string>
+    <string name="UnifiedPushLastReceivedNotification">마지막으로 UnifiedPush 알림을 받은 것은 %1$d초 전입니다.\n\nFemboyGram가 시작된 이후 %2$d개의 알림을 받았습니다.</string>
     <string name="UnifiedPushCurrentEndpoint">현재 UnifiedPush 엔드포인트: %1$s</string>
     <string name="PlayOnce">한 번 재생</string>
     <string name="SwitchAccountNax">계정 전환</string>

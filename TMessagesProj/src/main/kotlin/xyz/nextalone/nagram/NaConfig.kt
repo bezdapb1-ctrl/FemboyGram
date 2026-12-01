@@ -195,7 +195,7 @@ object NaConfig {
         addConfig(
             "CustomTitle",
             ConfigItem.configTypeString,
-            "Nagram XF"
+            "FemboyGram"
         )
     val dateOfForwardedMsg =
         addConfig(
@@ -1188,7 +1188,7 @@ object NaConfig {
         addConfig(
             "DisableCrashlyticsCollection",
             ConfigItem.configTypeBool,
-            false
+            true
         )
     val showStickersRowToplevel =
         addConfig(

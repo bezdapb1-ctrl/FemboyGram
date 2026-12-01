@@ -1,0 +1,75 @@
+name: FemboyGram APK
+
+on:
+  push:
+    branches: [femboy]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
+      CCACHE_NOHASHDIR: "true"
+      CCACHE_MAXSIZE: "5G"
+      NATIVE_TARGET: arm64-v8a
+    steps:
+      - name: Check secrets
+        env:
+          A: ${{ secrets.API_ID }}
+          B: ${{ secrets.API_HASH }}
+          C: ${{ secrets.KEYSTORE_B64 }}
+          D: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          for n in A B C D; do [ -n "${!n}" ] || { echo "::error::Repository secrets are missing, run Tools/setup-secrets.ps1"; exit 1; }; done
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          append-timestamp: false
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle
+          key: gradle-${{ hashFiles('**/*.gradle') }}
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "build-tools;36.0.0 ndk;27.2.12479018 platforms;android-36"
+      - name: Prepare
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          echo "sdk.dir=${ANDROID_HOME}" >> local.properties
+          echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/release.keystore
+          sed -i '/^org\.gradle\.jvmargs=/d' gradle.properties
+          echo "org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=2G -XX:+UseParallelGC -Dfile.encoding=UTF-8" >> gradle.properties
+      - name: Build
+        env:
+          TELEGRAM_APP_ID: ${{ secrets.API_ID }}
+          TELEGRAM_APP_HASH: ${{ secrets.API_HASH }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          ALIAS_NAME: femboygram
+          ALIAS_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          export BUILD_TIMESTAMP=$(date +%s)
+          ./gradlew TMessagesProj:assembleNormalStaging -x :TMessagesProj:uploadCrashlyticsMappingFileNormalStaging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FemboyGram-arm64
+          path: TMessagesProj/build/outputs/apk/normal/staging/*.apk
+          if-no-files-found: error

@@ -5770,7 +5770,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             contentView.addView(topPanelLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP, 0, -14, 0, 0));
         }
 
-        JoinOfficialChannelHelper.postCheck(getParentActivity(), currentAccount);
         if (communityId != 0 && initialDialogsType != DIALOGS_TYPE_FORWARD) {
             if (ChatObject.canAddChatToCommunity(community)) {
                 final AlertDialog[] progressDialog = new AlertDialog[1];

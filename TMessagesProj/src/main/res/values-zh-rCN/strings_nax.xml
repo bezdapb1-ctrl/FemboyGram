@@ -371,8 +371,8 @@
     <string name="BackAnimationClassic">经典</string>
     <string name="BackAnimationPredictive">预测</string>
     <string name="AddToFilter">添加过滤器</string>
-    <string name="UnifiedPushNeverReceivedNotifications">自 Nagram X 启动后，您从未收到 UnifiedPush 的通知。</string>
-    <string name="UnifiedPushLastReceivedNotification">最后一次通过 UnifiedPush 接收到的通知是 %1$d 秒前。\n\n自 Nagram X 启动以来，您已收到 %2$d 条通知。</string>
+    <string name="UnifiedPushNeverReceivedNotifications">自 FemboyGram 启动后，您从未收到 UnifiedPush 的通知。</string>
+    <string name="UnifiedPushLastReceivedNotification">最后一次通过 UnifiedPush 接收到的通知是 %1$d 秒前。\n\n自 FemboyGram 启动以来，您已收到 %2$d 条通知。</string>
     <string name="UnifiedPushCurrentEndpoint">当前的 UnifiedPush 端点是：%1$s</string>
     <string name="PlayOnce">播放一次</string>
     <string name="SwitchAccountNax">切换账号</string>
@@ -557,7 +557,7 @@
     <string name="ChatHistory_ChatsRemoved_many">已移除 %1$d 个聊天</string>
     <string name="HideBottomNavigationBar">隐藏底部导航栏</string>
     <string name="HideDialogsSearchField">隐藏搜索框</string>
-    <string name="JoinOfficialChannelMessage">欢迎使用 Nagram X！要加入官方频道 @NagramXF 以获取最新更新与消息吗？</string>
+    <string name="JoinOfficialChannelMessage">欢迎使用 FemboyGram！要加入官方频道 @FemboyGram 以获取最新更新与消息吗？</string>
     <string name="JoinOfficialChannelTitle">加入官方频道</string>
     <string name="LlmApiUrl">API 地址</string>
     <string name="MapPreviewProviderYandexNax">Yandex</string>
